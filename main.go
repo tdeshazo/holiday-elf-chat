@@ -12,7 +12,7 @@ import (
 	"time"
 )
 
-//go:embed public/* public/*/*
+//go:embed web/* web/**/*
 var embedded embed.FS
 
 type Event struct {
@@ -75,7 +75,7 @@ func main() {
 	mux := http.NewServeMux()
 
 	// Serve static assets
-	staticSub, err := fs.Sub(embedded, "public")
+	staticSub, err := fs.Sub(embedded, "web/static")
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -83,12 +83,12 @@ func main() {
 
 	// Pages
 	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
-		serveEmbedded(w, "public/receiver.html", "text/html; charset=utf-8")
+		serveEmbedded(w, "web/pages/receiver.html", "text/html; charset=utf-8")
 	})
 	mux.HandleFunc("/send", func(w http.ResponseWriter, r *http.Request) {
 		switch r.Method {
 		case http.MethodGet:
-			serveEmbedded(w, "public/sender.html", "text/html; charset=utf-8")
+			serveEmbedded(w, "web/pages/sender.html", "text/html; charset=utf-8")
 		case http.MethodPost:
 			sendHandler(hub, w, r)
 		default:
