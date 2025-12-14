@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Elf Message Sender</title>
+    <link rel="stylesheet" href="/static/styles/styles.css" />
+  </head>
+  <body class="sender-page">
+    <main class="sender-card">
+      <header class="sender-header">
+        <p class="eyebrow">Send a message</p>
+        <h1>Dusty &amp; Smudge Message Sender</h1>
+        <p class="subtitle">Push a note to the receiver feed in real time.</p>
+      </header>
+
+      <div class="row send-row">
+        <textarea id="msg" placeholder="Type a message..." rows="4" autofocus></textarea>
+        <button id="send">Send</button>
+      </div>
+      <p class="hint muted">Tap Send or press Ctrl/Cmd + Enter.</p>
+
+      <h3>Send log</h3>
+      <pre id="log" class="sender-log"></pre>
+    </main>
+    <script type="module" src="/static/scripts/sender.js"></script>
+  </body>
+</html>

@@ -1,0 +1,10 @@
+# Build and test artifacts
+bin/
+.gocache/
+
+# IDE/editor cruft
+.DS_Store
+*.swp
+*.swo
+.vscode/
+.idea/

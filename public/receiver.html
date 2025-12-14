@@ -1,0 +1,46 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Elf Messaging</title>
+    <link rel="stylesheet" href="/static/styles/styles.css" />
+  </head>
+  <body class="receiver-page">
+    <div class="page">
+      <div class="left">
+        <p class="eyebrow">Dusty &amp; Smudge</p>
+        <h1>We're In</h1>
+        <p class="subtitle">
+          Nutty and Sprinkles aren't the only ones hacking the computer thing. We have advanced our messaging tech this year!
+        </p>
+          <img class="elf" src="/static/assets/elf.png">
+      </div>
+
+      <div class="right">
+        <div class="image-frame">
+          <div class="image-overlay"></div>
+          <section class="chat-board">
+            <div class="chat-header">
+              <div class="status">
+                <span id="status-dot" class="status-dot offline"></span>
+                <div>
+                  <p class="label">Status</p>
+                  <p id="status-text" class="muted">Connecting…</p>
+                </div>
+              </div>
+            </div>
+
+            <div id="messages" class="message-list">
+              <div id="empty-state" class="empty">
+                <p>Waiting for the first message</p>
+                <p class="muted">Send from the sender page to populate the feed.</p>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/static/scripts/receiver.js"></script>
+  </body>
+</html>
